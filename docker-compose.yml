@@ -1,8 +1,7 @@
 services:
   #redis
-  redis:
+  fedisea-redis:
     image: redis:alpine
-    container_name: redis
     restart: unless-stopped
     volumes:
       - redis-data:/data
@@ -13,9 +12,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
-  crawler:
+  fedisea-crawler:
     image: ghcr.io/ghostbyte-dev/fedisea-crawler:latest
-    container_name: rust-crawler
     restart: always
     env_file:
       - .env
@@ -35,8 +33,7 @@ services:
         limits:
           cpus: '0.50'
           memory: 512M
-  geoipupdate:
-    container_name: geoipupdate
+  fedisea-geoipupdate:
     image: ghcr.io/maxmind/geoipupdate
     restart: unless-stopped
     env_file: .env
